@@ -1,0 +1,171 @@
+---
+import Phone from './Phone.astro';
+import Features from './Features.astro';
+import Demo from './Demo.astro';
+import Guide from './Guide.astro';
+import '../styles/site.css';
+import regular from '../../asset/fonts/jakarta-400.ttf?url';
+import bold from '../../asset/fonts/jakarta-800.ttf?url';
+
+interface Props { lang: 'id' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const art = `${base}image/kedip/`;
+const home = new URL(base, Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const social = new URL('image/v1.4/social-preview.png', home);
+const title = en ? 'Hermes Home — Manage your home server on Android' : 'Hermes Home — Kelola homeserver dari Android';
+const description = en ? 'Monitor Linux and Docker, use SSH, manage files over SFTP and ask AI from your Android phone. Free and open source.' : 'Pantau Linux dan Docker, buka terminal SSH, kelola file lewat SFTP, dan tanya AI dari HP Android. Gratis dan open source.';
+const repo = 'https://github.com/knxxy205/Hermes-Home';
+const version = 'v1.5.0-beta.1';
+const shortVersion = version.slice(1).split('.').slice(0, 2).join('.');
+const apk = `${repo}/releases/download/${version}/Hermes-Home-${version}.apk`;
+const notes = `${repo}/releases/tag/${version}`;
+const download = en ? 'Download beta APK' : 'Unduh APK beta';
+const stickers = [
+  ['server', 'Server Kedip', en ? 'Hi, I’m Kedip!|Psst… check RAM!|High five!' : 'Halo, aku Kedip!|Psst… cek RAM!|Tos dulu!'],
+  ['shell', 'Terminal', en ? 'Hello, world!|Ready!|What’s next?' : 'Halo, dunia!|Siap, Bos!|Ketik apa, nih?'],
+  ['hermes', 'Hermes', en ? 'Ask me anything!|I’m listening!|Hi there!' : 'Mau tanya apa?|Aku dengerin!|Hai juga!'],
+  ['folder', 'Folder', en ? 'Peekaboo!|Lost a file?|All tidy!' : 'Cilukba!|Cari file apa?|Rapi lagi!'],
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9f4ff" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="id" href={home} />
+    <link rel="alternate" hreflang="en" href={new URL('en/', home)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={en ? 'en_US' : 'id_ID'} />
+    <meta property="og:site_name" content="Hermes Home" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={social} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content={en ? 'Hermes Home on Android with sample data' : 'Hermes Home di Android dengan data contoh'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={social} />
+    <link rel="icon" type="image/svg+xml" href={art + 'mark.svg'} />
+    <link rel="preload" href={regular} as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href={bold} as="font" type="font/ttf" crossorigin />
+    <script src="../scripts/site.js"></script>
+  </head>
+  <body id="top">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    </svg>
+    <a class="skip" href="#main">{en ? 'Skip to content' : 'Langsung ke konten'}</a>
+    <header>
+      <div class="wrap navigation">
+        <a class="brand" href="#top"><img src={art + 'mark.svg'} alt="" width="42" height="42"/>Hermes Home</a>
+        <button class="menu" aria-label={en ? 'Open menu' : 'Buka menu'} aria-controls="nav" aria-expanded="false" type="button" hidden><span></span><span></span></button>
+        <nav data-lenis-prevent id="nav" aria-label={en ? 'Main navigation' : 'Navigasi utama'}>
+          <a href="#fitur">{en ? 'Features' : 'Fitur'}</a>
+          <a href="#demo" data-demo-link hidden>Demo</a>
+          <a href="#mulai">{en ? 'Get started' : 'Cara mulai'}</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/knxxy205/Hermes-Home/blob/main/docs/user-guide.md">{en ? 'Guide' : 'Panduan'} <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href={repo}>GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </nav>
+        <div class="languages" role="group" aria-label={en ? 'Language' : 'Bahasa'}>
+          <a href={base} hreflang="id" lang="id" aria-label="Bahasa Indonesia" aria-current={!en ? 'page' : undefined}>ID</a>
+          <a href={base + 'en/'} hreflang="en" lang="en" aria-label="English" aria-current={en ? 'page' : undefined}>EN</a>
+        </div>
+        <button class="theme round" type="button" aria-label={en ? 'Switch theme' : 'Ganti tema'} hidden><svg aria-hidden="true"><use href="#moon"/></svg></button>
+        <a class="button nav-download" href="#download">{download} <svg aria-hidden="true"><use href="#save"/></svg></a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <svg class="horizon" viewBox="0 0 1440 195" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <g id="pine"><path d="M-5 0v-60H5V0" fill="var(--trunk)"/><path fill="currentColor" d="M0-114c13 0 17 28 22 43s16 44-20 45-33-22-24-47 12-41 22-41"/><path d="M0-23v-55m-11 16L0-49l12-15" fill="none" stroke="var(--trunk)" stroke-width="3" stroke-linecap="round"/></g>
+          </defs>
+          <path fill="var(--far)" d="M0 42C222 39 319 127 554 107S799 45 1027 85s260-58 413-69v179H0Z"/>
+          <path fill="var(--hill)" d="M0 114C298 162 372 69 580 82s364 102 569 44 215-69 291-57v126H0Z"/>
+          <g color="var(--pine)"><use href="#pine" transform="translate(47 136) scale(.99)"/><use href="#pine" transform="translate(1399 125) scale(1.05)"/><use href="#pine" transform="translate(1277 150) scale(.56)"/></g>
+          <g color="var(--leaf)"><use href="#pine" transform="translate(95 135) scale(.63)"/><use href="#pine" transform="translate(1352 124) scale(.72)"/><use href="#pine" transform="translate(318 150) scale(.48)"/></g>
+          <path fill="var(--field)" d="M0 124C205 81 315 157 545 134S813 82 1038 115s294-48 402-13v93H0Z"/>
+          <path stroke="var(--pine)" stroke-width="4" stroke-linecap="round" d="m173 131-6-8m16 9 5-9m238 33-4-7m13 6 4-8m283-13-4-9m15 8 5-10m556 6-4-8m14 7 8-9"/>
+          <path fill="var(--surface)" d="M0 151Q218 203 405 172T822 163T1172 171Q1361 172 1440 142V195H0Z"/>
+        </svg>
+        <div class="wrap intro">
+          <div class="pitch">
+            <h1 id="headline">{en ? 'Your server' : 'Homeserver'}<br/><span>{en ? 'in your pocket.' : 'di saku kamu.'}<svg viewBox="0 0 335 23" aria-hidden="true"><path d="M3 16Q146 -10 330 11Q336 14 330 18Q174 7 20 22Q0 24 3 16Z"/></svg></span></h1>
+            <p>{en ? 'Check Docker, open an SSH terminal, manage files over SFTP and ask AI right from your Android phone.' : 'Pantau Docker, buka terminal SSH, kelola file lewat SFTP, dan tanya AI langsung dari HP Android kamu.'}</p>
+            <div class="actions">
+              <a class="button" href={apk}><svg aria-hidden="true"><use href="#save"/></svg>{download}</a>
+              <a class="button secondary" href="#fitur"><span>{en ? 'Features' : 'Lihat fitur'}</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+            <a class="release" href={notes}>{en ? 'Free & open source' : 'Gratis & open source'} <span>·</span> Android 7.0+ <span>·</span> {shortVersion} beta</a>
+          </div>
+          <div id="tampilan" class="showcase">
+            <div class="stage" role="group" aria-label={en ? '3D phone and mascot stickers' : 'Mockup 3D dan stiker maskot'}>
+              <svg class="doodles" viewBox="0 0 600 560" aria-hidden="true">
+                <path fill="var(--cloud)" d="M40 288q5-17 26-16c9-40 66-43 78-5 19-5 33 5 37 21ZM395 81q6-18 24-17c9-32 49-30 57-5 19-4 30 3 33 14 9-1 20 1 23 8Z"/>
+                <path fill="var(--gold)" d="M151 13q4 22 23 23-19 4-23 24-4-20-22-24 18-2 22-23M529 279q4 27 25 28-21 4-25 28-4-24-27-28 23-2 27-28M78 492q3 17 17 18-14 3-17 19-3-16-17-19 14-1 17-18"/>
+                <path stroke="var(--blue)" stroke-width="5" stroke-linecap="round" d="m55 350-18-9m29-4-10-17m433 130 16 5m-7-24 18-4M543 112l11-16m0 30 17-7"/>
+              </svg>
+              <div class="tip" id="tip" hidden>{en ? 'Drag the stickers!' : 'Geser stikernya!'}
+                <svg viewBox="0 0 66 40" aria-hidden="true"><path d="M4 2q-3 31 54 27m-11-9 13 9-12 8"/></svg>
+              </div>
+              <Phone hero screen="home" label={en ? 'Home preview' : 'Pratinjau Beranda'} alt={en ? 'CPU, RAM, disk and Docker on a sample server' : 'CPU, RAM, disk dan Docker pada server contoh'} />
+              {stickers.map(([key, name, message]) => (
+                <span class={`sticker ${key}`} data-name={name} data-say={message}>
+                  <img draggable="false" src={`${art}${key}.svg`} alt="" />
+                </span>
+              ))}
+              <span class="speech" role="status" hidden></span>
+            </div>
+            <span class="sr-only" id="hint">{en ? 'Tap a sticker to say hello. Drag or use the arrow keys to move it. Double tap or press Home to reset.' : 'Ketuk stiker untuk menyapa. Seret atau gunakan tombol panah untuk memindahkannya. Ketuk dua kali atau tekan Home untuk mengembalikan posisinya.'}</span>
+          </div>
+        </div>
+      </section>
+
+      <Features {en} />
+      <Demo {en} />
+      <Guide {en} />
+
+      <section id="download" class="download" aria-labelledby="download-title">
+        <div class="wrap download-layout">
+          <div><img src={art + 'house.svg'} width="94" height="94" alt=""/><h2 id="download-title">{en ? 'Take your server with you.' : 'Bawa servermu ke mana saja.'}</h2><p>Android 7.0+ &nbsp;·&nbsp; {version} &nbsp;·&nbsp; {en ? '16.1' : '16,1'} MB</p><p class="note">{en ? 'Already on 1.4? Open Settings → App updates in Hermes Home.' : 'Sudah pakai versi 1.4? Buka Setelan → Pembaruan aplikasi di Hermes Home.'}</p></div>
+          <div class="actions">
+            <a class="button light" href={apk}>{download} <svg aria-hidden="true"><use href="#save"/></svg></a>
+            <a class="link" href={notes}>{en ? 'Release notes & SHA-256' : 'Catatan rilis & SHA-256'} <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"><img src={art + 'mark.svg'} width="36" height="36" alt="" />Hermes Home</a>
+      <nav aria-label={en ? 'Project links' : 'Tautan proyek'}>
+        <a href={repo}>GitHub</a>
+        <button type="button" class="motion-setting" hidden>{en ? 'Pause animations' : 'Jeda animasi'}</button>
+        <a href="https://github.com/knxxy205/Hermes-Home/issues">{en ? 'Report a bug' : 'Laporkan bug'}</a>
+        <a href="https://github.com/knxxy205/Hermes-Home/blob/main/PRIVACY.md">{en ? 'Privacy' : 'Privasi'}</a>
+        <a href="https://github.com/knxxy205/Hermes-Home/blob/main/SECURITY.md">{en ? 'Security' : 'Keamanan'}</a>
+        <a href="https://github.com/knxxy205/Hermes-Home/blob/main/LICENSE">GPL-3.0</a>
+      </nav>
+    </footer>
+    <dialog data-lenis-prevent aria-labelledby="viewer-title">
+      <form method="dialog"><h2 id="viewer-title">{en ? 'App preview' : 'Tampilan aplikasi'}</h2><button aria-label={en ? 'Close image' : 'Tutup gambar'} autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+      <img alt="" />
+      <p role="status" hidden>{en ? 'Could not load the image.' : 'Gambar gagal dimuat.'} <a href={art + 'home.png'}>{en ? 'Open the image directly' : 'Buka gambar langsung'}</a></p>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+---
+interface Props { en: boolean }
+const { en } = Astro.props;
+const image = `${import.meta.env.BASE_URL}image/`;
+const questions = en ? [
+  ['Is Hermes Home free?', 'Yes. The app is open source under GPL-3.0-only. You provide your own server and network. Optional AI services may charge separately.'],
+  ['Can I connect away from home?', 'Yes, if your phone can reach your server. Set up Tailscale or another VPN separately. File access requires SFTP. Your SSH account permissions determine which Docker containers you can see.'],
+  ['How does the phone terminal differ from SSH?', 'The phone terminal runs /system/bin/sh locally with app permissions, without root or bundled Termux packages. SSH runs commands on the connected server.'],
+  ['Which AI providers can I use?', 'OpenAI, Gemini, Claude, OpenRouter, 9Router or an OpenAI-compatible endpoint. Chat works without SSH. Photos require a vision model. Server & Web mode guides the conversation but cannot guarantee it stays on topic.'],
+  ['Where do my messages and files go?', 'SSH credentials, API keys and chat history are encrypted on your phone using Android Keystore. Messages and attachments go to the AI provider you choose. Remove sensitive details before sending.'],
+  ['How do I update?', 'Back up your profiles. On 1.3.x, install the latest official APK over the existing app. Preview is separate. From 1.4, go to Settings → App updates to check for and download a new release. Android asks you to confirm installation.'],
+  ['What are the beta limitations?', 'SSH key login, whole-folder downloads and resuming downloads after the app closes are unavailable. Updates with older data have yet to be verified on a physical device.'],
+] : [
+  ['Apakah Hermes Home gratis?', 'Ya. Aplikasi ini gratis dan kode sumbernya terbuka dengan lisensi GPL-3.0-only. Kamu menyediakan server dan jaringan sendiri. Biaya layanan AI opsional bergantung pada penyedia yang kamu pilih.'],
+  ['Bisa akses server dari luar rumah?', 'Bisa, selama HP dapat menjangkau server. Kamu bisa memakai Tailscale atau VPN lain yang diatur terpisah. Aktifkan SFTP di server untuk mengelola file. Daftar container Docker mengikuti izin akun SSH kamu.'],
+  ['Apa bedanya Terminal HP dan SSH?', 'Terminal HP menjalankan /system/bin/sh di perangkat dengan izin aplikasi, tanpa root atau paket bawaan Termux. SSH menjalankan perintah di server yang kamu hubungkan.'],
+  ['AI apa saja yang bisa dipakai?', 'Pilih OpenAI, Gemini, Claude, OpenRouter, 9Router, atau endpoint kompatibel OpenAI. Chat bisa dipakai tanpa SSH. Gunakan model yang mendukung gambar untuk foto. Mode Server & Web mengarahkan topik lewat instruksi dan masih bisa melenceng.'],
+  ['Ke mana data dan lampiran dikirim?', 'Kredensial SSH, kunci API, dan riwayat chat disimpan terenkripsi di HP menggunakan Android Keystore. Pesan dan lampiran yang kamu kirim diterima oleh penyedia AI pilihanmu. Hapus informasi sensitif sebelum mengirim.'],
+  ['Bagaimana cara memperbarui aplikasi?', 'Cadangkan profil dulu. Kalau masih pakai 1.3.x, pasang APK resmi terbaru di atas aplikasi lama. Versi Preview terpisah. Mulai 1.4, buka Setelan → Pembaruan aplikasi untuk mengecek dan mengunduh versi baru. Pemasangan tetap perlu konfirmasi Android.'],
+  ['Apa batasan versi beta?', 'Login SSH dengan kunci publik, unduhan satu folder, dan melanjutkan unduhan setelah aplikasi dimatikan belum tersedia. Pembaruan dengan data lama belum diverifikasi di HP fisik.'],
+];
+---
+<section class="start" id="mulai" aria-labelledby="start-title">
+  <div class="wrap">
+    <h2 id="start-title">{en ? 'Connect in three steps' : 'Tiga langkah ke server kamu'}</h2>
+    <ol>
+      <li>
+        <img class="spot" src={image + 'kedip/gift.svg'} width="138" height="138" alt="" />
+        <h3>{en ? '1. Install the APK' : '1. Pasang APK resmi'}</h3>
+        <p><a href="#download">{en ? 'Download Hermes Home' : 'Unduh Hermes Home'}</a>{en ? ' on Android. If prompted, allow installation from your browser or file manager.' : ' di HP Android. Jika diminta, izinkan pemasangan dari browser atau pengelola file.'}</p>
+      </li>
+      <li>
+        <img class="spot" src={image + 'kedip/house.svg'} width="138" height="138" alt="" />
+        <h3>{en ? '2. Save an SSH profile' : '2. Simpan profil SSH'}</h3>
+        <p>{en ? 'Connect via LAN or VPN. In Settings → Server profile → SSH connection, enter the host, port, username and password.' : 'Hubungkan HP ke LAN atau VPN. Buka Setelan → Profil server → Koneksi SSH. Isi host, port, nama pengguna, dan kata sandi.'}</p>
+      </li>
+      <li>
+        <img class="spot" src={image + 'kedip/guard.svg'} width="160" height="138" alt="" />
+        <h3>{en ? '3. Verify the host key' : '3. Periksa kunci host'}</h3>
+        <p>{en ? 'Connect in Terminal. Check the host key fingerprint against a trusted source before accepting the connection.' : 'Buka Terminal dan sambungkan ke server. Cocokkan sidik jari kunci host dengan sumber tepercaya sebelum menerima koneksi.'}</p>
+      </li>
+    </ol>
+    <p>{en ? 'No server yet? Try the Android shell offline in ' : 'Belum punya server? Coba shell Android secara offline lewat '}<a href={image + 'v1.4/connect.png'} data-view={en ? 'New connection' : 'Koneksi baru'}>{en ? 'Phone terminal' : 'Terminal HP'} <svg aria-hidden="true"><use href="#zoom"/></svg></a></p>
+  </div>
+</section>
+<section class="wrap faq" id="faq" aria-labelledby="faq-title">
+  <div>
+    <img class="book" src={image + 'kedip/book.svg'} alt="" width="100" height="100"/>
+    <h2 id="faq-title">{en ? 'Frequently asked questions' : 'Pertanyaan umum'}</h2>
+    <a class="link" href={`https://github.com/knxxy205/Hermes-Home/blob/main/${en ? 'docs/user-guide.md' : 'README.id.md'}`}>{en ? 'User guide' : 'Panduan bahasa Indonesia'} <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </div>
+  <div>
+    {questions.map(([question, answer], index) => (
+      <details><summary>{question}</summary><p>{answer} {index === 3 && <a href="#chat" data-select="chat">{en ? 'See Hermes Chat' : 'Lihat Hermes Chat'}</a>}</p></details>
+    ))}
+  </div>
+</section>

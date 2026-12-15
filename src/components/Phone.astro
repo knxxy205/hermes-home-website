@@ -1,0 +1,16 @@
+---
+interface Props { screen: string; alt: string; label: string; hero?: boolean }
+const { screen, alt, label, hero = false } = Astro.props;
+const src = `${import.meta.env.BASE_URL}image/kedip/${screen}.png`;
+---
+<a class={hero ? 'main-device' : 'visual'} draggable="false" href={src} data-view={label} aria-label={label}>
+  <span class="phone">
+    <span class="rim" aria-hidden="true"></span>
+    <span class="edge" aria-hidden="true"></span>
+    <span class="side" aria-hidden="true"></span>
+    <span class="glass">
+      <img draggable="false" src={src} width="393" height={['files', 'chat'].includes(screen) ? 851 : 800}
+        alt={alt} fetchpriority={hero ? 'high' : 'auto'} />
+    </span>
+  </span>
+</a>

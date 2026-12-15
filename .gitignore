@@ -3,3 +3,8 @@
 .env.*
 website-project-brief.md
 desain.md
+node_modules/
+.astro/
+dist/
+asset/Screenshot_*.jpg
+asset/hermes-home-poster.jpg

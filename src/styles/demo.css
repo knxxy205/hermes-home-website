@@ -1,0 +1,71 @@
+.demo { background: var(--daylight); color: var(--navy); padding-block: clamp(48px, 6vw, 92px); }
+.demo-layout { display: grid; grid-template-columns: 2fr 3fr; gap: 6%; align-items: center; }
+.invitation img { margin: -16px 0 8px -12px; }
+.invitation p { color: inherit; margin: 18px 0 0; max-width: 38ch; font-size: 18px; }
+.invitation .safety { font-size: 14px; font-weight: 600; }
+.lab {
+  --console: #101624;
+  --panel: #1c2a42;
+  --console-text: #e7edf6;
+  --prompt: #8ee5c5;
+  --accent: #a7ccff;
+  color-scheme: dark;
+  background: var(--console);
+  color: var(--console-text);
+  min-width: 0;
+  border-radius: var(--large);
+  padding: 16px;
+  box-shadow: 0 10px 0 var(--navy), 0 18px 0 rgb(28 42 66 / .12);
+}
+.lab :focus-visible { outline-color: var(--accent); outline-offset: 1px; }
+.lab button { min-height: 44px; font-weight: 600; font-size: 14px; border-radius: var(--medium); padding: 6px 14px; }
+.lab button:hover,.lab button[aria-pressed="true"] { background: #254276; color: var(--accent); }
+.modes,.modes button,.cmds,.lab form,.path,.entries button,.prompts,.reply button { display: flex; align-items: center; gap: 8px; }
+.modes { background: var(--panel); border-radius: var(--big); padding: 6px; }
+.modes button { flex: 1; justify-content: center; }
+.workspace { min-height: 308px; display: flex; flex-direction: column; padding: 16px 4px 4px; }
+.lab pre,.lab input,.lab code,.entries { font: 15px/1.6 ui-monospace, monospace; }
+.lab pre { white-space: pre-wrap; overflow-wrap: anywhere; height: 156px; margin: 0 0 12px; padding: 4px 8px; overflow: auto; overscroll-behavior: contain; }
+.lab pre span { display: block; margin-bottom: 10px; }
+.lab pre span::first-line { color: var(--prompt); }
+.cmds,.prompts { flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.cmds button,.prompts button,.entries button,.path button { background: var(--panel); color: var(--accent); }
+.cmds button { font-family: ui-monospace, monospace; font-size: 13px; padding-inline: 12px; }
+.lab form { border-radius: var(--medium); border: 1px solid #485f84; padding: 5px 5px 5px 16px; margin-top: 12px; color: var(--prompt); }
+.lab input { color: var(--white); flex: 1; min-width: 0; font-size: 16px; background: transparent; border: 0; }
+.lab input::placeholder { color: #adc0da; }
+.lab form button,.reply button { background: var(--accent); color: var(--console); }
+.lab form button { display: grid; place-items: center; }
+.path button { transform: rotate(180deg); display: grid; place-items: center; }
+.path button:disabled { visibility: hidden; }
+.entries { white-space: pre-wrap; margin-top: 10px; padding: 8px 0; }
+.entries button { width: 100%; margin-bottom: 8px; padding: 10px 16px; }
+.entries button::before { content: ''; width: 28px; height: 28px; background: url('/image/kedip/tab-files.svg') no-repeat center / contain; }
+.entries button::after { content: '›'; margin-left: auto; }
+.reply { display: grid; align-items: center; grid-template-columns: 48px 1fr; gap: 10px; margin-bottom: 16px; }
+.reply p { color: inherit; font-weight: 600; }
+.reply code,.reply button { grid-column: 2; justify-self: start; }
+.reply code { color: var(--prompt); }
+@media (max-width: 900px) {
+  .demo-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .invitation { text-align: center; }
+  .invitation img { margin-inline: auto; width: 155px; }
+  .invitation p { margin: 12px auto 0; font-size: 16px; }
+  .lab { width: min(100%,600px); margin: auto; }
+}
+@media (max-width: 560px) {
+  .lab { padding: 10px; border-radius: var(--big); }
+  .modes { gap: 0; }
+  .modes button { padding: 7px 0; flex-direction: column; gap: 2px; font-size: 12px; }
+  .lab pre,.lab code,.entries { font-size: 13px; }
+  .workspace { min-height: 330px; }
+  .cmds button { padding-inline: 9px; }
+  .reply { grid-template-columns: 34px 1fr; }
+  .reply p,.prompts button { font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .moving .invitation img { animation: wave 4s infinite; }
+  .workspace,.lab pre span,.entries button,.reply code { animation: reveal .3s ease-out; }
+  .modes [aria-pressed="true"] img { animation: greet .6s ease-out; }
+  .lab button:active { transform: translateY(2px); }
+}

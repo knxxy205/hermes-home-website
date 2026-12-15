@@ -1,0 +1,67 @@
+---
+import Phone from './Phone.astro';
+interface Props { en: boolean }
+const { en } = Astro.props;
+const art = `${import.meta.env.BASE_URL}image/kedip/`;
+const features = [
+  {
+    id: 'home', mascot: 'server', name: en ? 'Home' : 'Beranda',
+    title: en ? 'How’s your server doing?' : 'Gimana kabar servermu?',
+    copy: en ? 'Check CPU, RAM, storage and uptime, then see which Docker containers are running. Connect over SSH without installing a separate monitoring agent.' : 'Cek CPU, RAM, ruang disk, dan uptime Linux. Buka daftar Docker untuk melihat container yang aktif. Cukup hubungkan SSH tanpa memasang agen pemantauan tambahan.',
+    alt: en ? 'Sample Linux server with two of five containers running' : 'Server Linux contoh dengan dua dari lima container aktif',
+  },
+  {
+    id: 'terminal', mascot: 'shell', name: 'Terminal',
+    title: en ? 'A shell for your server and your phone.' : 'Satu terminal buat server dan HP.',
+    copy: en ? 'Switch between up to five sessions, including SSH and the local Android shell. Use saved commands and extra keys like Ctrl, Esc and F1–F12.' : 'Pindah di antara lima sesi SSH dan shell Android. Pakai perintah tersimpan dan tombol tambahan seperti Ctrl, Esc, dan F1–F12.',
+    alt: en ? 'Android terminal with saved commands' : 'Terminal HP dengan daftar perintah tersimpan',
+  },
+  {
+    id: 'files', mascot: 'folder', name: en ? 'Files' : 'Berkas',
+    title: en ? 'Find a file buried in a subfolder.' : 'Cari file sampai ke subfolder.',
+    copy: en ? 'Preview and download files over SFTP. Upload several files in the background and retry any that fail.' : 'Lihat pratinjau dan unduh file lewat SFTP. Mau kirim beberapa file sekaligus? Unggah di latar belakang dan ulangi transfer yang gagal.',
+    alt: en ? 'Demo folders and configuration files' : 'Folder dan file konfigurasi pada server contoh',
+  },
+  {
+    id: 'chat', mascot: 'plane', name: 'Hermes',
+    title: en ? 'Where do I start with Docker?' : 'Docker bermasalah? Tanya Hermes.',
+    copy: en ? 'Pick a prompt or write your own. Review suggestions before running commands. You can also share photos and Markdown files with your chosen AI provider.' : 'Pilih pertanyaan atau tulis sendiri. Periksa saran AI sebelum menjalankan perintah. Kamu juga bisa kirim foto dan file Markdown ke penyedia AI pilihanmu.',
+    alt: en ? 'Hermes in dark mode with suggested server questions' : 'Hermes dalam mode gelap dengan saran pertanyaan seputar server',
+  },
+  {
+    id: 'settings', mascot: 'gift', name: en ? 'Settings' : 'Setelan',
+    title: en ? 'Get updates on your phone.' : 'Ada versi baru? Cek dari HP.',
+    copy: en ? 'Enable update notifications and download releases in the app. You can also change the theme, pick a language and create an encrypted profile backup.' : 'Aktifkan notifikasi pembaruan dan unduh versi baru dari aplikasi. Di Setelan, kamu juga bisa ganti tema, pilih bahasa, dan buat cadangan profil terenkripsi.',
+    alt: en ? 'Profile and update settings' : 'Profil server dan menu pembaruan aplikasi',
+  },
+];
+---
+<section class="wrap features" id="fitur" aria-labelledby="feature-title">
+  <h2 id="feature-title">{en ? 'What would you like to do?' : 'Mau ngapain hari ini?'}</h2>
+  <p class="disclaimer">{en ? 'These app screens use sample data. Select a screen to enlarge it.' : 'Tampilan aplikasi ini memakai data contoh. Ketuk layar HP untuk memperbesar.'}</p>
+  <div class="choices" role="tablist" aria-label={en ? 'App features' : 'Fitur aplikasi'} hidden>
+    {features.map(({ id, name }) => (
+      <button id={`tab-${id}`} role="tab" aria-controls={id}><img width="32" height="32" src={`${art}tab-${id}.svg`} alt=""/>{name}</button>
+    ))}
+  </div>
+  <div class="gallery">
+    {features.map(({ id, name, title, copy, mascot, alt }) => (
+      <article id={id} class="slide">
+        <div class="copy">
+          <img class="pal" src={`${art}${mascot}.svg`} alt=""/>
+          <h3>{title}</h3><p>{copy}</p>
+          <a class="link" href={`${art}${id}.png`} data-view={name}>{en ? `Enlarge ${name}` : `Perbesar ${name}`} <svg aria-hidden="true"><use href="#zoom"/></svg></a>
+        </div>
+        <Phone screen={id} label={en ? `${name} preview` : `Pratinjau ${name}`} {alt} />
+      </article>
+    ))}
+  </div>
+  <div class="gallery-foot">
+    <span>{en ? 'Tap the screen to zoom in' : 'Ketuk layar untuk memperbesar'}</span>
+    <div class="controls" hidden>
+      <button aria-label={en ? 'Previous feature' : 'Fitur sebelumnya'} type="button"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span role="status" aria-atomic="true"></span>
+      <button aria-label={en ? 'Next feature' : 'Fitur berikutnya'} type="button"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
