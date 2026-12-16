@@ -43,6 +43,12 @@ npm run dev -- --host 127.0.0.1
 
 Buka [Bahasa Indonesia](http://127.0.0.1:4321/hermes-home-website/) atau [English](http://127.0.0.1:4321/hermes-home-website/en/). Kalau port 4321 sedang dipakai, ikuti alamat yang ditampilkan Astro.
 
+### Penghitung unduhan APK
+
+Saat build, [penghitung](src/lib/downloads.mjs) menjumlahkan `download_count` untuk setiap ID aset `.apk` yang selesai diunggah di seluruh rilis publik aplikasi, termasuk beta. Unduhan ulang dan pembaruan bisa ikut terhitung. Ini bukan jumlah pengguna unik atau instalasi.
+
+Kedua bahasa memakai satu hasil yang dimasukkan ke HTML. Browser pengunjung tidak menghubungi API GitHub. [Workflow Pages](.github/workflows/deploy.yml) menjadwalkan build ulang setiap jam pada menit ke-17. Jika GitHub gagal memberi data saat pembaruan terjadwal, halaman terakhir tetap tayang. Build lokal, manual, dan push tetap bisa selesai tanpa menampilkan angka. Jalankan `npm test` untuk menguji penghitung tanpa jaringan.
+
 <details>
 <summary><strong>Peta source dan interaksi</strong></summary>
 

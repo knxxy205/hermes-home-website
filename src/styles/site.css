@@ -140,6 +140,11 @@ h1 svg { position: absolute; bottom: -.16em; left: 21%; width: 76%; height: auto
 .actions { gap: 14px; flex-wrap: wrap; }
 .release { display: inline-block; margin-top: 14px; padding: 6px 0; color: var(--copy); font-size: 14px; font-weight: 600; }
 .release span { margin-inline: 5px; }
+.apk-count { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 6px; min-height: 32px; color: var(--copy); font-size: 14px; font-weight: 600; }
+.apk-count strong { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+.apk-count svg:first-child { color: var(--blue); stroke-width: 2.4; }
+.apk-count svg:last-of-type { width: 1em; }
+.apk-count:hover { text-decoration: underline; }
 .showcase { min-width: 0; }
 .stage { width: 100%; aspect-ratio: 600 / 560; position: relative; isolation: isolate; user-select: none; -webkit-user-select: none; }
 .doodles { position: absolute; inset: 0; height: 100%; width: 100%; stroke: none; pointer-events: none; }
@@ -301,6 +306,7 @@ dialog img { max-height: calc(100vh - 108px); max-height: calc(100dvh - 108px); 
   .pitch p { margin: 24px auto 19px; max-width: 38ch; font-size: 16px; line-height: 1.5; text-wrap: balance; }
   .actions { justify-content: center; }
   .release { margin-top: 7px; }
+  .apk-count { margin-inline: auto; font-size: 13px; gap: 5px; }
   .showcase { width: min(100%, 480px); margin: auto; }
   .horizon { width: 150%; left: -25%; height: 126px; }
   .tip { top: 11%; left: -2%; }
