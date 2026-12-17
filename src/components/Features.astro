@@ -35,6 +35,19 @@ const features = [
     alt: en ? 'Profile and update settings' : 'Profil server dan menu pembaruan aplikasi',
   },
 ];
+const releaseHighlights = en ? [
+  ['Background replies', 'Switch apps while the connection stays active. Allow notifications to know when the reply is ready.'],
+  ['More control over chat', 'Switch providers and models, adjust reasoning, queue messages and see reported AI usage.'],
+  ['Hermes Agent and OpenClaw', 'Connect to an agent you host. In Hermes Agent, choose the folder you’re working in. Review server checks before allowing them in Supervised mode.'],
+  ['Terminal and files', 'Reopen tmux sessions, follow SFTP progress and choose what to do when an upload name already exists.'],
+  ['Release highlights', 'See one update popup per version, then open Settings → App updates for the full list of changes.'],
+] : [
+  ['Balasan di latar belakang', 'Pindah aplikasi selama koneksi masih aktif. Izinkan notifikasi supaya tahu saat balasan siap.'],
+  ['Kontrol chat', 'Ganti provider dan model, atur penalaran, antrekan pesan, dan lihat pemakaian AI yang dilaporkan.'],
+  ['Hermes Agent dan OpenClaw', 'Hubungkan agent di server sendiri. Di Hermes Agent, pilih folder yang sedang dikerjakan. Tinjau cek server sebelum mengizinkan di mode Supervised.'],
+  ['Terminal dan berkas', 'Buka lagi sesi tmux, pantau progres SFTP, dan pilih langkah berikutnya saat nama file unggahan sudah ada.'],
+  ['Catatan pembaruan', 'Popup update muncul sekali per versi. Buka Setelan → Pembaruan aplikasi untuk melihat daftar lengkap perubahan.'],
+];
 ---
 <section class="wrap features" id="fitur" aria-labelledby="feature-title">
   <h2 id="feature-title">{en ? 'What would you like to do?' : 'Mau ngapain hari ini?'}</h2>
@@ -64,4 +77,13 @@ const features = [
       <button aria-label={en ? 'Next feature' : 'Fitur berikutnya'} type="button"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </div>
+  <section class="release-preview" id="yang-baru" aria-labelledby="release-preview-title">
+    <div>
+      <h3 id="release-preview-title">{en ? 'What’s new in beta 2' : 'Yang baru di beta 2'}</h3>
+      <p>{en ? 'Already on the GitHub beta? Open Settings → App updates to check for this version.' : 'Sudah pakai beta GitHub? Buka Setelan → Pembaruan aplikasi untuk mengecek versi ini.'}</p>
+    </div>
+    <ul>
+      {releaseHighlights.map(([name, detail]) => <li><strong>{name}</strong><span>{detail}</span></li>)}
+    </ul>
+  </section>
 </section>

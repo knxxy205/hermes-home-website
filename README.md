@@ -30,7 +30,9 @@
 
 Semua data dan balasan sudah disiapkan di browser. Demo tidak menghubungi server atau layanan AI, meminta kredensial, maupun menjalankan perintah di perangkat.
 
-<p align="center"><a href="https://github.com/knxxy205/Hermes-Home/releases/tag/v1.5.0-beta.1"><strong>Unduh Hermes Home v1.5.0-beta.1 untuk Android 7.0+</strong></a><br /><sub>Sudah memakai aplikasi resmi 1.4? Buka Setelan → Pembaruan aplikasi.</sub></p>
+Bagian **Yang baru di beta 2** merangkum pembaruan Android dalam dua bahasa. Fitur di sana tersedia di APK, bukan bagian dari simulasi browser.
+
+<p align="center"><a href="https://github.com/knxxy205/Hermes-Home/releases/tag/v1.5.0-beta.2"><strong>Unduh Hermes Home v1.5.0-beta.2 untuk Android 7.0+</strong></a><br /><sub>Sudah memakai beta GitHub sebelumnya? Buka Setelan → Pembaruan aplikasi.</sub></p>
 
 ## Jalankan di komputer sendiri
 
