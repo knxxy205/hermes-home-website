@@ -36,17 +36,15 @@ const features = [
   },
 ];
 const releaseHighlights = en ? [
-  ['Background replies', 'Switch apps while the connection stays active. Allow notifications to know when the reply is ready.'],
-  ['More control over chat', 'Switch providers and models, adjust reasoning, queue messages and see reported AI usage.'],
-  ['Hermes Agent and OpenClaw', 'Connect to an agent you host. In Hermes Agent, choose the folder you’re working in. Review server checks before allowing them in Supervised mode.'],
-  ['Terminal and files', 'Reopen tmux sessions, follow SFTP progress and choose what to do when an upload name already exists.'],
-  ['Release highlights', 'See one update popup per version, then open Settings → App updates for the full list of changes.'],
+  ['Question Tool in Hermes Agent', 'Respond to interactive questions with selectable options or your own answer, including in chats with photos.'],
+  ['One-tap SSH disconnect', 'Enable it in Terminal settings to close all Terminal SSH sessions and stop reconnect attempts from the notification when your phone is unlocked.'],
+  ['Background reply notifications', 'The waiting status clears when an Agent reply finishes. If the connection drops, Hermes Home can check an accepted run again without sending the prompt twice.'],
+  ['Release notes in the app', 'Open Settings → App updates to see what changed in the installed version, even when there’s no new APK to download.'],
 ] : [
-  ['Balasan di latar belakang', 'Pindah aplikasi selama koneksi masih aktif. Izinkan notifikasi supaya tahu saat balasan siap.'],
-  ['Kontrol chat', 'Ganti provider dan model, atur penalaran, antrekan pesan, dan lihat pemakaian AI yang dilaporkan.'],
-  ['Hermes Agent dan OpenClaw', 'Hubungkan agent di server sendiri. Di Hermes Agent, pilih folder yang sedang dikerjakan. Tinjau cek server sebelum mengizinkan di mode Supervised.'],
-  ['Terminal dan berkas', 'Buka lagi sesi tmux, pantau progres SFTP, dan pilih langkah berikutnya saat nama file unggahan sudah ada.'],
-  ['Catatan pembaruan', 'Popup update muncul sekali per versi. Buka Setelan → Pembaruan aplikasi untuk melihat daftar lengkap perubahan.'],
+  ['Question Tool di Hermes Agent', 'Jawab pertanyaan interaktif lewat tombol pilihan atau isi jawaban sendiri, termasuk di chat dengan foto.'],
+  ['Putuskan SSH sekali ketuk', 'Aktifkan di setelan Terminal untuk memutus semua sesi SSH Terminal dan menghentikan reconnect dari notifikasi saat HP tidak terkunci.'],
+  ['Notifikasi balasan di latar belakang', 'Status menunggu hilang saat balasan Agent selesai. Kalau koneksi putus, Hermes Home bisa mengecek status tugas yang sudah diterima tanpa mengirim ulang prompt.'],
+  ['Catatan pembaruan di aplikasi', 'Buka Setelan → Pembaruan aplikasi untuk melihat perubahan di versi terpasang, meski tidak ada APK baru untuk diunduh.'],
 ];
 ---
 <section class="wrap features" id="fitur" aria-labelledby="feature-title">
@@ -79,7 +77,7 @@ const releaseHighlights = en ? [
   </div>
   <section class="release-preview" id="yang-baru" aria-labelledby="release-preview-title">
     <div>
-      <h3 id="release-preview-title">{en ? 'What’s new in beta 2' : 'Yang baru di beta 2'}</h3>
+      <h3 id="release-preview-title">{en ? 'What’s new in beta 3' : 'Yang baru di beta 3'}</h3>
       <p>{en ? 'Already on the GitHub beta? Open Settings → App updates to check for this version.' : 'Sudah pakai beta GitHub? Buka Setelan → Pembaruan aplikasi untuk mengecek versi ini.'}</p>
     </div>
     <ul>
