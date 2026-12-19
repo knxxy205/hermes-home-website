@@ -2,46 +2,29 @@
 import '../styles/demo.css';
 interface Props { en: boolean }
 const { en } = Astro.props;
-const art = `${import.meta.env.BASE_URL}image/kedip/`;
-const modes = [['terminal', 'Terminal'], ['files', en ? 'Files' : 'Berkas'], ['chat', 'Hermes']];
+const base = import.meta.env.BASE_URL;
+const art = `${base}image/kedip/`;
+// Every icon the simulation uses, fetched with the page so screens never pop in their artwork.
+const icons = 'pal-photo,pal-pocket,pal-paint,pal-refresh,file-archive,file-config,file-database,file-log,file-other,file-script,logo-claude,logo-gemini,logo-openai,logo-openrouter,pal-back,pal-bell,pal-book,pal-check-tool,pal-cloud,pal-container,pal-copy,pal-doc,pal-folder,pal-folder-mini,pal-gift,pal-headset,pal-hermes,pal-history,pal-info,pal-keyboard,pal-keys,pal-lock,pal-moon,pal-paper,pal-pencil,pal-plus,pal-route,pal-search,pal-server,pal-server-face,pal-server-mini,pal-shield,pal-sort,pal-spark,pal-sun,pal-terminal,pal-tick,pal-trash,pal-tune,pal-used,pal-world,tab-chat,tab-files,tab-home,tab-settings,tab-terminal,sky-night,sky-day,pal-server-face,pal-paper,pal-lid,pal-plane,pal-plane-light,pal-prompt,pal-server-light,pal-house,pal-hermes-light,pal-gift-light,pal-braces,pal-guard-day'.split(',');
+const tour = en
+  ? [['home', 'Home & Docker'], ['terminal', 'Terminal'], ['files', 'Files'], ['chat', 'Hermes chat'], ['chatgpt', 'ChatGPT sign-in'], ['test', 'Model test']]
+  : [['home', 'Beranda & Docker'], ['terminal', 'Terminal'], ['files', 'Berkas'], ['chat', 'Chat Hermes'], ['chatgpt', 'Login ChatGPT'], ['test', 'Tes model']];
 ---
 <section class="demo" id="demo" aria-labelledby="demo-title" hidden>
   <div class="wrap demo-layout">
     <div class="invitation">
       <img src={art + 'plane.svg'} alt="" width="220" height="176"/>
       <h2 id="demo-title">{en ? 'Take it for a spin.' : 'Coba langsung, yuk!'}</h2>
-      <p>{en ? 'Check disk space, open a log file or ask Hermes for a command.' : 'Coba cek sisa disk, buka file log, atau minta saran perintah ke Hermes.'}</p>
-      <p class="safety">{en ? 'Local simulation with sample data and preset replies. No server or AI connection.' : 'Simulasi lokal dengan data dan jawaban contoh. Tanpa koneksi ke server atau AI.'}</p>
+      <p>{en ? 'The whole app in a phone: restart a container, browse files, ask Hermes, sign in to ChatGPT and test models.' : 'Seluruh app dalam satu HP: restart container, buka berkas, tanya Hermes, login ChatGPT, dan tes model.'}</p>
+      <div class="tour" role="group" aria-label={en ? 'Jump to a feature' : 'Lompat ke fitur'}>
+        {tour.map(([id, name]) => <button type="button" data-tour={id}>{name}</button>)}
+      </div>
+      <p class="safety">{en ? 'Local simulation with sample data and preset replies. Nothing connects to a server, an AI provider or your accounts.' : 'Simulasi lokal dengan data dan jawaban contoh. Tidak ada koneksi ke server, provider AI, atau akunmu.'}</p>
     </div>
-    <div class="lab">
-      <div class="modes" role="group" aria-label={en ? 'Demo mode' : 'Mode demo'}>
-        {modes.map(([id, name]) => <button type="button" data-mode={id} aria-pressed={id === 'terminal' ? 'true' : 'false'} aria-controls={`demo-${id}`}><img width="26" height="26" src={`${art}tab-${id}.svg`} alt="" />{name}</button>)}
-      </div>
-      <div id="demo-terminal" class="workspace">
-        <pre data-lenis-prevent role="log" tabindex="0" aria-label={en ? 'Terminal output' : 'Hasil terminal'}></pre>
-        <div class="cmds">{['df -h /', 'docker ps', 'ls', 'help', 'clear'].map(cmd => <button type="button">{cmd}</button>)}</div>
-        <form autocomplete="off">
-          <label for="command">$</label>
-          <input id="command" maxlength="48" spellcheck="false" autocapitalize="off" aria-label={en ? 'Demo command' : 'Perintah demo'} placeholder={en ? 'Try ls or help' : 'Coba ls atau help'}/>
-          <button type="submit" aria-label={en ? 'Run simulation' : 'Jalankan simulasi'}><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </form>
-      </div>
-      <div id="demo-files" class="workspace" hidden>
-        <div class="path"><button type="button" aria-label={en ? 'Back to files' : 'Kembali ke berkas'}><svg aria-hidden="true"><use href="#arrow"/></svg></button><code></code></div>
-        <div class="entries" aria-live="polite"></div>
-      </div>
-      <div id="demo-chat" class="workspace" hidden>
-        <div class="reply" aria-live="polite">
-          <img width="48" height="48" src={art + 'hermes.svg'} alt=""/>
-          <p>{en ? 'Which command do you need?' : 'Butuh perintah buat apa?'}</p>
-          <code hidden></code>
-          <button type="button" hidden>{en ? 'Open in terminal' : 'Buka di terminal'} <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
-        <div class="prompts">
-          <button type="button" data-command="df -h /">{en ? 'Check free disk space' : 'Cek sisa disk'}</button>
-          <button type="button" data-command="docker ps">{en ? 'List running containers' : 'Lihat container aktif'}</button>
-          <button type="button" data-command="uptime">{en ? 'Check uptime' : 'Cek uptime'}</button>
-        </div>
+    <div class="sim-device">
+      <div class="sim-frame">
+        <div id="demo-icons" hidden>{icons.map(name => <img src={`${base}image/app/${name}.svg`} alt="" width="1" height="1" />)}</div>
+        <div id="sim" class="sim" data-base={base} data-lang={en ? 'en' : 'id'} role="application" aria-label={en ? 'Hermes Home simulation' : 'Simulasi Hermes Home'}></div>
       </div>
     </div>
   </div>

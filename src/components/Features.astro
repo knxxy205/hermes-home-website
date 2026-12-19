@@ -7,7 +7,7 @@ const features = [
   {
     id: 'home', mascot: 'server', name: en ? 'Home' : 'Beranda',
     title: en ? 'How’s your server doing?' : 'Gimana kabar servermu?',
-    copy: en ? 'Check CPU, RAM, storage and uptime, then see which Docker containers are running. Connect over SSH without installing a separate monitoring agent.' : 'Cek CPU, RAM, ruang disk, dan uptime Linux. Buka daftar Docker untuk melihat container yang aktif. Cukup hubungkan SSH tanpa memasang agen pemantauan tambahan.',
+    copy: en ? 'Check CPU, RAM, storage and uptime, then start, stop or restart Docker containers after confirming the exact command. Connect over SSH without installing a separate monitoring agent.' : 'Cek CPU, RAM, ruang disk, dan uptime Linux. Mulai, hentikan, atau ulang container Docker setelah mengonfirmasi perintahnya. Cukup hubungkan SSH tanpa memasang agen pemantauan tambahan.',
     alt: en ? 'Sample Linux server with two of five containers running' : 'Server Linux contoh dengan dua dari lima container aktif',
   },
   {
@@ -32,19 +32,21 @@ const features = [
     id: 'settings', mascot: 'gift', name: en ? 'Settings' : 'Setelan',
     title: en ? 'Get updates on your phone.' : 'Ada versi baru? Cek dari HP.',
     copy: en ? 'Enable update notifications and download releases in the app. You can also change the theme, pick a language and create an encrypted profile backup.' : 'Aktifkan notifikasi pembaruan dan unduh versi baru dari aplikasi. Di Setelan, kamu juga bisa ganti tema, pilih bahasa, dan buat cadangan profil terenkripsi.',
-    alt: en ? 'Profile and update settings' : 'Profil server dan menu pembaruan aplikasi',
+    alt: en ? 'Settings in light mode with profile, AI usage and app updates' : 'Setelan mode terang dengan profil, pemakaian AI, dan pembaruan aplikasi',
   },
 ];
 const releaseHighlights = en ? [
-  ['Question Tool in Hermes Agent', 'Respond to interactive questions with selectable options or your own answer, including in chats with photos.'],
-  ['One-tap SSH disconnect', 'Enable it in Terminal settings to close all Terminal SSH sessions and stop reconnect attempts from the notification when your phone is unlocked.'],
-  ['Background reply notifications', 'The waiting status clears when an Agent reply finishes. If the connection drops, Hermes Home can check an accepted run again without sending the prompt twice.'],
-  ['Release notes in the app', 'Open Settings → App updates to see what changed in the installed version, even when there’s no new APK to download.'],
+  ['ChatGPT sign-in, no API key', 'Sign in with your ChatGPT account in the browser. The login is caught automatically, or you can paste the callback URL. Codex models such as gpt-6-luna and gpt-6-sol work.'],
+  ['Custom servers and 9Router', 'Keep several named custom servers, and use 9Router as its own provider with an address filled in from the SSH host.'],
+  ['Model test', 'One tap sends one short message. Compare response times across providers, test every model after one confirmation, then tap Use this model on one that passed.'],
+  ['Docker control on Home', 'View container details and logs, then start, stop or restart after a confirmation that shows the exact command.'],
+  ['Real provider logos', 'ChatGPT, Claude, Gemini and OpenRouter logos in the model picker and settings, with more consistent icons across the app. The APK is also smaller.'],
 ] : [
-  ['Question Tool di Hermes Agent', 'Jawab pertanyaan interaktif lewat tombol pilihan atau isi jawaban sendiri, termasuk di chat dengan foto.'],
-  ['Putuskan SSH sekali ketuk', 'Aktifkan di setelan Terminal untuk memutus semua sesi SSH Terminal dan menghentikan reconnect dari notifikasi saat HP tidak terkunci.'],
-  ['Notifikasi balasan di latar belakang', 'Status menunggu hilang saat balasan Agent selesai. Kalau koneksi putus, Hermes Home bisa mengecek status tugas yang sudah diterima tanpa mengirim ulang prompt.'],
-  ['Catatan pembaruan di aplikasi', 'Buka Setelan → Pembaruan aplikasi untuk melihat perubahan di versi terpasang, meski tidak ada APK baru untuk diunduh.'],
+  ['Login ChatGPT tanpa API key', 'Masuk dengan akun ChatGPT lewat browser. Hasil login ditangkap otomatis, atau URL callback bisa ditempel. Model Codex seperti gpt-6-luna dan gpt-6-sol bisa dipakai.'],
+  ['Server kustom dan 9Router', 'Simpan beberapa server kustom dengan nama sendiri, dan pakai 9Router sebagai provider tersendiri dengan alamat yang terisi otomatis dari host SSH.'],
+  ['Tes model', 'Satu ketukan mengirim satu pesan pendek. Bandingkan waktu antar provider, tes semua model setelah satu konfirmasi, lalu ketuk Pakai model ini pada model yang lolos.'],
+  ['Kontrol Docker di Beranda', 'Lihat detail dan log container, lalu mulai, hentikan, atau ulang setelah konfirmasi yang menampilkan perintah persisnya.'],
+  ['Logo provider asli', 'Logo ChatGPT, Claude, Gemini, dan OpenRouter di pilih model dan pengaturan, plus ikon yang lebih konsisten. Ukuran APK juga lebih kecil.'],
 ];
 ---
 <section class="wrap features" id="fitur" aria-labelledby="feature-title">
@@ -77,7 +79,7 @@ const releaseHighlights = en ? [
   </div>
   <section class="release-preview" id="yang-baru" aria-labelledby="release-preview-title">
     <div>
-      <h3 id="release-preview-title">{en ? 'What’s new in beta 3' : 'Yang baru di beta 3'}</h3>
+      <h3 id="release-preview-title">{en ? 'What’s new in beta 4' : 'Yang baru di beta 4'}</h3>
       <p>{en ? 'Already on the GitHub beta? Open Settings → App updates to check for this version.' : 'Sudah pakai beta GitHub? Buka Setelan → Pembaruan aplikasi untuk mengecek versi ini.'}</p>
     </div>
     <ul>

@@ -22,7 +22,7 @@ const socialAlt = en
 const title = en ? 'Hermes Home — Manage your home server on Android' : 'Hermes Home — Kelola homeserver dari Android';
 const description = en ? 'Monitor Linux and Docker, use SSH, manage files over SFTP and ask AI from your Android phone. Free and open source.' : 'Pantau Linux dan Docker, buka terminal SSH, kelola file lewat SFTP, dan tanya AI dari HP Android. Gratis dan open source.';
 const repo = 'https://github.com/knxxy205/Hermes-Home';
-const version = 'v1.5.0-beta.3';
+const version = 'v1.5.0-beta.4';
 const shortVersion = version.slice(1).split('.').slice(0, 2).join('.');
 const apk = `${repo}/releases/download/${version}/Hermes-Home-${version}.apk`;
 const notes = `${repo}/releases/tag/${version}`;
@@ -165,7 +165,7 @@ const stickers = [
 
       <section id="download" class="download" aria-labelledby="download-title">
         <div class="wrap download-layout">
-          <div><img src={art + 'house.svg'} width="94" height="94" alt=""/><h2 id="download-title">{en ? 'Take your server with you.' : 'Bawa servermu ke mana saja.'}</h2><p>Android 7.0+ &nbsp;·&nbsp; {version} &nbsp;·&nbsp; {en ? '12.5' : '12,5'} MB</p><p class="note">{en ? 'Already on an earlier GitHub beta? Open Settings → App updates in Hermes Home.' : 'Sudah pakai beta GitHub sebelumnya? Buka Setelan → Pembaruan aplikasi di Hermes Home.'}</p></div>
+          <div><img src={art + 'house.svg'} width="94" height="94" alt=""/><h2 id="download-title">{en ? 'Take your server with you.' : 'Bawa servermu ke mana saja.'}</h2><p>Android 7.0+ &nbsp;·&nbsp; {version} &nbsp;·&nbsp; {en ? '11.9' : '11,9'} MB</p><p class="note">{en ? 'Already on an earlier GitHub beta? Open Settings → App updates in Hermes Home.' : 'Sudah pakai beta GitHub sebelumnya? Buka Setelan → Pembaruan aplikasi di Hermes Home.'}</p></div>
           <div class="actions">
             <a class="button light" href={apk}>{download} <svg aria-hidden="true"><use href="#save"/></svg></a>
             <a class="link" href={notes}>{en ? 'Release notes & SHA-256' : 'Catatan rilis & SHA-256'} <svg aria-hidden="true"><use href="#external"/></svg></a>

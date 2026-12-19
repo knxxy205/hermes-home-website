@@ -30,9 +30,9 @@
 
 Semua data dan balasan sudah disiapkan di browser. Demo tidak menghubungi server atau layanan AI, meminta kredensial, maupun menjalankan perintah di perangkat.
 
-Bagian **Yang baru di beta 3** menjelaskan Question Tool di Hermes Agent, putus SSH sekali ketuk, dan catatan versi terpasang dalam dua bahasa. Fitur di sana tersedia di APK, bukan bagian dari simulasi browser.
+Bagian **Yang baru di beta 4** menjelaskan login ChatGPT tanpa API key, server kustom dan 9Router, tes model, serta kontrol Docker dalam dua bahasa. Fitur di sana tersedia di APK, bukan bagian dari simulasi browser.
 
-<p align="center"><a href="https://github.com/knxxy205/Hermes-Home/releases/tag/v1.5.0-beta.3"><strong>Unduh Hermes Home v1.5.0-beta.3 untuk Android 7.0+</strong></a><br /><sub>Sudah memakai beta GitHub sebelumnya? Buka Setelan → Pembaruan aplikasi.</sub></p>
+<p align="center"><a href="https://github.com/knxxy205/Hermes-Home/releases/tag/v1.5.0-beta.4"><strong>Unduh Hermes Home v1.5.0-beta.4 untuk Android 7.0+</strong></a><br /><sub>Sudah memakai beta GitHub sebelumnya? Buka Setelan → Pembaruan aplikasi.</sub></p>
 
 ## Jalankan di komputer sendiri
 
